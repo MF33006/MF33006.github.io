@@ -1,80 +1,332 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
     <title>Block-Chain</title>
-<style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* 导航栏样式 - 响应式 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #222;
+            padding: 10px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4dabf7;
+        }
+
+        /* 当前页面高亮 */
+        .nav-links a.active {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            color: #f5f5f5;
+            font-weight: bold;
+        }
+
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 15px;
+        }
+
+        /* 汉堡菜单按钮 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            transition: all 0.3s linear;
+        }
+
+        /* 背景容器 */
+        .bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .bg-top, .bg-bottom {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .bg-top {
+            background-image: url('src/home_bg.png');
+        }
+        
+        .bg-bottom {
+            background-image: url('src/home_pg2.png');
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .main-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .main-content p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+
+        .tech-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tech-icons i {
+            font-size: 2.5rem;
+            color: #4dabf7;
+        }
+
+        /* 响应式设计 */
+        @media screen and (max-width: 1024px) {
+            .main-content h1 {
+                font-size: 2.8rem;
+            }
             
+            .main-content p {
+                font-size: 1.3rem;
+            }
+        }
 
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-    
-    html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden;
-    }
-    
-    .bg-container {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        overflow: hidden;
-    }
-    
-    .bg-top, .bg-bottom {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-    }
-    
-    .bg-top {
-        background-image: url('src/home_bg.png');
-    }
-    
-    .bg-bottom {
-        background-image: url('src/home_pg2.png');
-    }
-    
-    header {
-        position: relative;
-        z-index: 10;
-    }
+        @media screen and (max-width: 768px) {
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: #222;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease-in-out;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .main-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content p {
+                font-size: 1.1rem;
+            }
+            
+            .tech-icons i {
+                font-size: 2rem;
+            }
+        }
 
-</style>
+        @media screen and (max-width: 480px) {
+            .logo-text {
+                font-size: 16px;
+            }
+            
+            .logo-image {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .main-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .main-content p {
+                font-size: 1rem;
+            }
+            
+            .tech-icons {
+                gap: 15px;
+            }
+            
+            .tech-icons i {
+                font-size: 1.8rem;
+            }
+        }
+
+        body {
+            padding-top: 70px;
+            background-color: #000;
+        }
+    </style>
 </head>
 <body>
-<header>
-  <nav>
-    <div class="nav-container">
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">首页</a></li>
-        <li><a href="about.html">关于我们</a></li>
-        <li><a href="projects.html">项目介绍</a></li>
-        <li><a href="meetings.html">例会介绍</a></li>
-        <li><a href="members.html">成员介绍</a></li>
-        <li><a href="contact.html">联系我们</a></li>
-      </ul>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="/src/nav-logo.png" class="logo-image">
+                <span class="logo-text">Block Chain</span>
+            </div>
+            <div class="nav-container">
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active">首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="projects.html">项目介绍</a></li>
+                    <li><a href="meetings.html">例会介绍</a></li>
+                    <li><a href="members.html">成员介绍</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="bg-container">
+        <div class="bg-top"></div>
     </div>
-    <div class="nav-logo">
-      <img src="/src/nav-logo.png" class ="logo-image">
-      
+    
+    <div class="main-content">
+        <h1>欢迎来到区块链</h1>
+        <p>探索去中心化技术的未来，构建下一代互联网基础设施</p>
+        <div class="tech-icons">
+            <i class="fas fa-link"></i>
+            <i class="fas fa-cog"></i>
+            <i class="fas fa-server"></i>
+            <i class="fas fa-code-branch"></i>
+        </div>
     </div>
-    <span class="logo-text">Block Chain</span>
-  </nav>
-</header>
-<div class="bg-container">
-<div class="bg-top"></div>
-</div>  
+
+    <script>
+        // 汉堡菜单切换
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+        
+        // 点击页面其他区域关闭菜单
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+        
+        // 调整背景容器高度
+        function adjustBgHeight() {
+            const bgContainer = document.querySelector('.bg-container');
+            bgContainer.style.height = window.innerHeight + 'px';
+        }
+        
+        // 初始化及窗口调整大小时调整高度
+        window.addEventListener('load', adjustBgHeight);
+        window.addEventListener('resize', adjustBgHeight);
+    </script>
 </body>
 </html>

@@ -3,357 +3,691 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <title>项目介绍</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>项目介绍 - Block Chain</title>
     <style>
-      body {
-        background-image: url('src/bg.png');
-        margin: 0;
-        padding: 0;
-        font-family: 'Microsoft YaHei', Arial, sans-serif;
-        color: rgba(255, 255, 255, 0.85);
-        min-height: 100vh;
-        background-color: #111;
-        background-size: cover;
-        background-attachment: fixed;
-        position: relative;
-      }
+        :root {
+            --primary: #4db8ff;
+            --secondary: #ff3466;
+            --dark: #0c1427;
+            --darker: #080d1a;
+            --light: #e0e0e0;
+            --text: #f0f8ff;
+            --card-bg: rgba(15, 25, 45, 0.85);
+            --accent: #ffd166;
+            --glow: rgba(0, 195, 255, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            color: rgba(255, 255, 255, 0.85);
+            background: var(--darker);
+            scroll-behavior: smooth;
+            background-image: url('src/bg.png');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        
+        /* 响应式导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #222;
+            padding: 10px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-      main {
-        padding: 2rem 5%;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
+        .nav-container {
+            display: flex;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-      .project-title {
-        font-size: 2.8rem;
-        margin: 4rem 0 2.5rem 0;
-        text-align: center;
-        background: linear-gradient(to right, #00ccff, #0a9aff);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        text-shadow: 0 0 15px rgba(0, 195, 255, 0.4);
-        position: relative;
-        letter-spacing: 1px;
-        padding-top: 20px;
-      }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-      .project-title::after {
-        content: "";
-        display: block;
-        width: 180px;
-        height: 3px;
-        background: linear-gradient(to right, transparent, #00ccff, transparent);
-        margin: 0.8rem auto 0;
-      }
+        .logo-text {
+            font-size: 18px;
+            color: #f5f5f5;
+            font-weight: bold;
+        }
 
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-        gap: 30px;
-        padding-bottom: 40px;
-      }
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 15px;
+        }
 
-      .project-card {
-        background: rgba(20, 30, 50, 0.85);
-        border: 1px solid rgba(0, 195, 255, 0.3);
-        border-radius: 10px;
-        padding: 25px;
-        transition: all 0.3s ease;
-        position: relative;
-        height: 100%;
-        box-sizing: border-box;
-        backdrop-filter: blur(4px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-      }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
 
-      .project-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0, 195, 255, 0.4), 0 0 20px rgba(0, 195, 255, 0.1) inset;
-        border-color: #00ccff;
-      }
+        .nav-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
 
-      .card-header {
-        padding-bottom: 15px;
-        margin-bottom: 15px;
-        border-bottom: 1px solid rgba(0, 195, 255, 0.2);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
 
-      .project-name {
-        font-size: 1.8rem;
-        font-weight: bold;
-        color: #0ff;
-        margin: 0;
-        letter-spacing: 0.5px;
-        text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
-      }
+        .nav-links a:hover::after, 
+        .nav-links a.active::after {
+            width: 100%;
+        }
 
-      .project-subtitle {
-        font-size: 1.3rem;
-        color: rgba(255, 255, 255, 0.85);
-        margin-top: 0.5rem;
-        margin-bottom: 1.5rem;
-        font-weight: normal;
-        line-height: 1.5;
-        padding-left: 10px;
-        border-left: 3px solid #00a8ff;
-      }
+        .nav-links a:hover {
+            color: #4dabf7;
+        }
 
-      .project-details {
-        margin: 1rem 0;
-      }
+        .nav-links a.active {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
 
-      .detail-item {
-        display: flex;
-        margin-bottom: 15px;
-        line-height: 1.5;
-      }
+        /* 汉堡菜单按钮 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
 
-      .detail-title {
-        flex: 0 0 120px;
-        font-weight: bold;
-        color: #4dabf7;
-        font-size: 1.1rem;
-      }
-
-      .detail-content {
-        flex: 1;
-        color: rgba(255, 255, 255, 0.9);
-      }
-
-      .tech-stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 5px;
-      }
-
-      .tech-tag {
-        background: rgba(0, 150, 255, 0.2);
-        color: #70d6ff;
-        padding: 6px 14px;
-        border-radius: 20px;
-        font-size: 0.9rem;
-        border: 1px solid rgba(0, 195, 255, 0.3);
-        transition: all 0.3s ease;
-      }
-
-      .tech-tag:hover {
-        background: rgba(0, 180, 255, 0.3);
-        transform: scale(1.05);
-      }
-
-      .members-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .member-tag {
-        background: rgba(255, 255, 255, 0.1);
-        color: #fff;
-        padding: 5px 12px;
-        border-radius: 15px;
-        font-size: 0.9rem;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-      }
-
-      .links-container {
-        display: flex;
-        gap: 25px;
-        margin-top: 25px;
-        padding-top: 20px;
-        border-top: 1px solid rgba(0, 195, 255, 0.2);
-      }
-
-      .project-link {
-        color: #0ff;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 500;
-        font-size: 1.1rem;
-        padding: 8px 20px;
-        background: rgba(0, 180, 255, 0.15);
-        border-radius: 30px;
-        border: 1px solid rgba(0, 195, 255, 0.5);
-      }
-
-      .project-link:hover {
-        color: #fff;
-        text-shadow: 0 0 10px #0ff;
-        background: rgba(0, 180, 255, 0.3);
-        transform: translateY(-2px);
-        box-shadow: 0 0 15px rgba(0, 195, 255, 0.3);
-      }
-
-      .project-link::before {
-        content: "→";
-        color: #ff6b6b;
-        font-size: 1.4rem;
-        position: relative;
-      }
-
-      .corner-decor {
-        position: absolute;
-        width: 12px;
-        height: 12px;
-        border: 2px solid #00ccff;
-      }
-
-      .corner-decor.top-left {
-        top: 15px;
-        left: 15px;
-        border-right: none;
-        border-bottom: none;
-      }
-
-      .corner-decor.top-right {
-        top: 15px;
-        right: 15px;
-        border-left: none;
-        border-bottom: none;
-      }
-
-      .corner-decor.bottom-left {
-        bottom: 15px;
-        left: 15px;
-        border-right: none;
-        border-top: none;
-      }
-
-      .corner-decor.bottom-right {
-        bottom: 15px;
-        right: 15px;
-        border-left: none;
-        border-top: none;
-      }
-      
-      .tech-dot {
-        position: absolute;
-        width: 6px;
-        height: 6px;
-        background: rgba(0, 195, 255, 0.5);
-        border-radius: 50%;
-        box-shadow: 0 0 15px rgba(0, 195, 255, 0.7);
-        z-index: -1;
-      }
-      
-      .tech-line {
-        position: absolute;
-        background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,195,255,1) 50%, rgba(0,0,0,0) 100%);
-        height: 2px;
-        z-index: -1;
-      }
-      
-      @media (max-width: 1100px) {
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            transition: all 0.3s linear;
+        }
+        
+        /* 主内容区域 */
+        main {
+            padding: 100px 5% 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .project-title {
+            font-size: 2.8rem;
+            margin: 4rem 0 2.5rem 0;
+            text-align: center;
+            background: linear-gradient(to right, #00ccff, #0a9aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 195, 255, 0.4);
+            position: relative;
+            letter-spacing: 1px;
+            padding-top: 20px;
+        }
+        
+        .project-title::after {
+            content: "";
+            display: block;
+            width: 180px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #00ccff, transparent);
+            margin: 0.8rem auto 0;
+        }
+        
+        /* 项目网格布局 */
         .projects-grid {
-          grid-template-columns: 1fr;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 30px;
+            padding-bottom: 40px;
         }
         
         .project-card {
-          max-width: 650px;
-          margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 195, 255, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            height: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0deg);
+            overflow: hidden;
         }
-      }
-      
-      @media (max-width: 600px) {
-        .project-title {
-          font-size: 2.2rem;
-          margin: 1rem 0 1.8rem 0;
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 195, 255, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) perspective(1000px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(0, 100, 255, 0.5), 0 0 30px var(--glow);
+            border-color: var(--primary);
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .card-header {
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 195, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         
         .project-name {
-          font-size: 1.6rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
         }
         
         .project-subtitle {
-          font-size: 1.1rem;
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 0.8rem;
+            margin-bottom: 1.8rem;
+            font-weight: normal;
+            line-height: 1.6;
+            padding-left: 15px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .project-details {
+            margin: 1.5rem 0;
         }
         
         .detail-item {
-          flex-direction: column;
-          gap: 5px;
+            display: flex;
+            margin-bottom: 18px;
+            line-height: 1.6;
         }
         
         .detail-title {
-          flex: none;
-          margin-bottom: 5px;
+            flex: 0 0 130px;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        .detail-content {
+            flex: 1;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .tech-tag {
+            background: rgba(0, 150, 255, 0.25);
+            color: #70d6ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(0, 195, 255, 0.5);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .tech-tag:hover {
+            background: rgba(0, 180, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 150, 255, 0.3);
+        }
+        
+        .members-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .member-tag {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .member-tag:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
         }
         
         .links-container {
-          flex-direction: column;
-          gap: 15px;
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(0, 195, 255, 0.3);
+            flex-wrap: wrap;
         }
-      }
+        
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 10px 25px;
+            background: rgba(0, 180, 255, 0.2);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 195, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .project-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 195, 255, 0.3), transparent);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        
+        .project-link:hover {
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.4);
+        }
+        
+        .project-link:hover::before {
+            width: 100%;
+        }
+        
+        .project-link i {
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* 科技感背景 - 纯CSS实现 */
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .tech-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 195, 255, 0.15);
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.5);
+            animation: float 15s infinite linear;
+        }
+        
+        .tech-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 195, 255, 0.5), transparent);
+            animation: rotate 30s infinite linear;
+            transform-origin: left;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(10vw, 10vh); }
+            50% { transform: translate(20vw, -10vh); }
+            75% { transform: translate(-10vw, 5vh); }
+            100% { transform: translate(0, 0); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg) translateX(100px); }
+            to { transform: rotate(360deg) translateX(100px); }
+        }
+        
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(77, 184, 255, 0.5);
+        }
+        
+        /* 响应式调整 */
+        @media screen and (max-width: 1024px) {
+            .project-title {
+                font-size: 2.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            }
+        }
+        
+        @media screen and (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: #222;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+                transform: translateY(-150%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease-in-out;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .project-title {
+                font-size: 2.2rem;
+                margin: 3rem 0 2rem 0;
+            }
+            
+            .project-name {
+                font-size: 1.7rem;
+            }
+            
+            .project-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .detail-title {
+                flex: none;
+                margin-bottom: 5px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .logo-text {
+                font-size: 16px;
+            }
+            
+            .project-title {
+                font-size: 2rem;
+            }
+            
+            .project-card {
+                padding: 25px 20px;
+            }
+            
+            .project-name {
+                font-size: 1.6rem;
+            }
+            
+            .links-container {
+                gap: 15px;
+            }
+            
+            .project-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* 卡片延迟动画 */
+        .project-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body>
-<header>
-  <nav>
-    <div class="nav-container">
-      <div class="nav-logo">
-        <img src="/src/nav-logo.png" class="logo-image">
-      </div>
-      <span class="logo-text">Block Chain</span>
-      <ul class="nav-links">
-        <li><a href="index.html">首页</a></li>
-        <li><a href="about.html">关于我们</a></li>
-        <li><a href="projects.html" class="active">项目介绍</a></li>
-        <li><a href="meetings.html">例会介绍</a></li>
-        <li><a href="members.html">成员介绍</a></li>
-        <li><a href="contact.html">联系我们</a></li>
-      </ul>
+    <!-- 科技感背景 -->
+    <div class="tech-bg" id="techBg"></div>
+    
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo-container">
+                    <img src="/src/nav-logo.png" class="logo-image">
+                    <span class="logo-text">Block Chain</span>
+                </div>
+                <div>
+                    <button class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="projects.html" class="active">项目介绍</a></li>
+                        <li><a href="meetings.html">例会介绍</a></li>
+                        <li><a href="members.html">成员介绍</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
     </div>
-  </nav>
-</header>
 
-<main>
-  <h1 class="project-title">项目介绍(Projects)</h1>
-  
-  <div class="projects-grid" id="projectsContainer">
-    <!-- 项目卡片将由JavaScript动态生成 -->
-  </div>
-</main>
+    <main>
+        <h1 class="project-title">项目介绍(Projects)</h1>
+        
+        <div class="projects-grid" id="projectsContainer">
+            <!-- 项目卡片将由JavaScript动态生成 -->
+        </div>
+    </main>
 
-<!-- 引入main.js文件 -->
-<script src="js/main.js"></script>
-
-<script>
-  // 科技感背景元素生成（保留在HTML中）
-  document.addEventListener('DOMContentLoaded', function() {
-    const body = document.querySelector('body');
-    const numDots = 25;
-    const numLines = 8;
+    <!-- 引入main.js文件 -->
+    <script src="js/main.js"></script>
     
-    for (let i = 0; i < numDots; i++) {
-      const dot = document.createElement('div');
-      dot.classList.add('tech-dot');
-      dot.style.top = `${Math.random() * 100}%`;
-      dot.style.left = `${Math.random() * 100}%`;
-      dot.style.opacity = Math.random() * 0.6 + 0.2;
-      dot.style.width = `${Math.random() * 6 + 2}px`;
-      dot.style.height = dot.style.width;
-      body.appendChild(dot);
-    }
-    
-    for (let i = 0; i < numLines; i++) {
-      const line = document.createElement('div');
-      line.classList.add('tech-line');
-      line.style.top = `${Math.random() * 100}%`;
-      line.style.left = `${Math.random() * 100}%`;
-      line.style.width = `${Math.random() * 200 + 50}px`;
-      line.style.transform = `rotate(${Math.random() * 360}deg)`;
-      line.style.opacity = Math.random() * 0.3 + 0.1;
-      body.appendChild(line);
-    }
-  });
-</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航菜单切换
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', function(e) {
+                if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            });
+            
+            // 返回顶部按钮
+            const backToTop = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.pageYOffset > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            
+            window.addEventListener('scroll', toggleBackToTop);
+            toggleBackToTop(); // 初始检查
+            
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 生成科技感背景
+            const techBg = document.getElementById('techBg');
+            const numDots = 15;
+            const numLines = 8;
+            
+            for (let i = 0; i < numDots; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('tech-dot');
+                dot.style.width = `${Math.random() * 6 + 2}px`;
+                dot.style.height = dot.style.width;
+                dot.style.top = `${Math.random() * 100}%`;
+                dot.style.left = `${Math.random() * 100}%`;
+                dot.style.opacity = Math.random() * 0.6 + 0.2;
+                dot.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                techBg.appendChild(dot);
+            }
+            
+            for (let i = 0; i < numLines; i++) {
+                const line = document.createElement('div');
+                line.classList.add('tech-line');
+                line.style.width = `${Math.random() * 200 + 100}px`;
+                line.style.top = `${Math.random() * 100}%`;
+                line.style.left = `${Math.random() * 100}%`;
+                line.style.opacity = Math.random() * 0.3 + 0.1;
+                line.style.animationDuration = `${Math.random() * 30 + 20}s`;
+                techBg.appendChild(line);
+            }
+            
+            // 卡片延迟动画
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
 </body>
 </html>

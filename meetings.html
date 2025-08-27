@@ -4,436 +4,884 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
     <title>例会介绍 - Block Chain</title>
     <style>
-      body {
-        background-image: url('src/bg.png');
-        margin: 0;
-        padding: 0;
-        font-family: 'Microsoft YaHei', sans-serif;
-        color: #e0e0e0;
-        line-height: 1.6;
-      }
-      
-      /* 内容区域 */
-      .meetings-container {
-        padding: 50px 10%;
-        min-height: calc(100vh - 200px);
-      }
-      
-      .section-title {
-        font-size: 2rem;
-        margin: 40px 0 20px;
-        color: #4db8ff;
-        position: relative;
-        padding-bottom: 10px;
-        text-shadow: 0 0 10px rgba(0, 150, 255, 0.4);
-      }
-      
-      .section-title::after {
-        content: '';
-        position: absolute;
-        width: 70px;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, #ff3466, transparent);
-        bottom: 0;
-        left: 0;
-      }
-      
-      /* 信息卡片样式 */
-      .info-card {
-        background: rgba(15, 25, 45, 0.85);
-        border-radius: 12px;
-        padding: 25px;
-        margin-bottom: 30px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-        border: 1px solid rgba(0, 150, 255, 0.3);
-        transition: transform 0.3s ease;
-      }
-      
-      .info-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0, 150, 255, 0.4);
-      }
-      
-      .card-header {
-        display: flex;
-        align-items: center;
-        margin-bottom: 15px;
-      }
-      
-      .card-icon {
-        font-size: 1.8rem;
-        color: #4db8ff;
-        margin-right: 15px;
-        width: 50px;
-        height: 50px;
-        background: rgba(10, 20, 40, 0.7);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 0 10px rgba(77, 184, 255, 0.5);
-      }
-      
-      .card-content {
-        padding-left: 65px;
-      }
-      
-      /* 例会列表样式 - 修改后固定总结链接位置 */
-      .meetings-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
-        gap: 25px;
-      }
-      
-      .meeting-item {
-        background: rgba(15, 25, 45, 0.85);
-        border-radius: 12px;
-        padding: 0;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-        border: 1px solid rgba(0, 150, 255, 0.2);
-        transition: transform 0.3s ease;
-        display: flex;
-        flex-direction: column;
-        height: 100%; /* 确保所有卡片高度一致 */
-      }
-      
-      .meeting-item:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 12px 25px rgba(0, 150, 255, 0.4);
-      }
-      
-      .meeting-number {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        background: linear-gradient(135deg, #ff3466, #4db8ff);
-        color: white;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: bold;
-        font-size: 1.2rem;
-        box-shadow: 0 0 10px rgba(255, 52, 102, 0.7);
-      }
-      
-      .meeting-content {
-        padding: 25px;
-        flex-grow: 1; /* 允许内容区域扩展 */
-      }
-      
-      .meeting-title {
-        font-size: 1.5rem;
-        color: #4db8ff;
-        margin-bottom: 15px;
-        padding-right: 50px;
-        border-bottom: 1px solid rgba(77, 184, 255, 0.3);
-        padding-bottom: 10px;
-      }
-      
-      .meeting-description ul {
-        padding-left: 20px;
-        margin: 15px 0;
-      }
-      
-      .meeting-description li {
-        margin-bottom: 10px;
-        line-height: 1.5;
-      }
-      
-      /* 固定在底部的会议摘要链接 */
-      .meeting-footer {
-        padding: 15px;
-        background: rgba(10, 20, 40, 0.7);
-        border-top: 1px solid rgba(0, 150, 255, 0.2);
-        text-align: center;
-      }
-      
-      .resource-link {
-        display: inline-flex;
-        align-items: center;
-        color: #ffd166;
-        text-decoration: none;
-        padding: 8px 20px;
-        background: rgba(255, 209, 102, 0.15);
-        border-radius: 30px;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255, 209, 102, 0.3);
-      }
-      
-      .resource-link:hover {
-        background: rgba(255, 209, 102, 0.3);
-        text-decoration: none;
-        transform: scale(1.05);
-      }
-      
-      .resource-link i {
-        margin-right: 8px;
-      }
-      
-      /* 响应式调整 */
-      @media (max-width: 768px) {
-        .meetings-container {
-          padding: 30px 5%;
+        :root {
+            --primary: #4db8ff;
+            --secondary: #ff3466;
+            --dark: #0c1427;
+            --darker: #080d1a;
+            --light: #e0e0e0;
+            --text: #f0f8ff;
+            --card-bg: rgba(15, 25, 45, 0.85);
+            --accent: #ffd166;
         }
         
-        .meetings-list {
-          grid-template-columns: 1fr;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Microsoft YaHei', sans-serif;
+            color: var(--light);
+            background: var(--darker);
+            scroll-behavior: smooth;
+            background-image: url('src/bg.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        /* 响应式导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #222;
+            padding: 10px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 18px;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after, 
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #4dabf7;
+        }
+
+        .nav-links a.active {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            color: #f5f5f5;
+            font-weight: bold;
+        }
+
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 15px;
+        }
+
+        /* 汉堡菜单按钮 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            transition: all 0.3s linear;
+        }
+        
+        /* 内容区域 */
+        .meetings-container {
+            padding: 100px 5% 50px;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
         }
         
         .section-title {
-          font-size: 1.7rem;
+            font-size: 2.5rem;
+            margin: 40px 0 30px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 150, 255, 0.4);
+            text-align: center;
         }
         
-        .card-content {
-          padding-left: 0;
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* 信息卡片样式 */
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            transition: all 0.4s ease;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-8px) perspective(1000px) rotateX(5deg);
+            box-shadow: 0 15px 40px rgba(0, 150, 255, 0.4), 0 0 25px rgba(77, 184, 255, 0.3);
+            border: 1px solid var(--primary);
         }
         
         .card-header {
-          margin-bottom: 25px;
-          flex-direction: column;
-          align-items: flex-start;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
         }
         
         .card-icon {
-          margin-bottom: 15px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-right: 20px;
+            width: 60px;
+            height: 60px;
+            background: rgba(10, 20, 40, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(77, 184, 255, 0.7);
+            transition: all 0.3s ease;
         }
-      }
+        
+        .info-card:hover .card-icon {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(77, 184, 255, 0.9);
+        }
+        
+        .card-content {
+            padding-left: 80px;
+        }
+        
+        .card-content p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .card-content ul {
+            padding-left: 30px;
+            margin-top: 15px;
+        }
+        
+        .card-content li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.6;
+        }
+        
+        .card-content li i {
+            color: var(--accent);
+            margin-right: 10px;
+            margin-top: 5px;
+            font-size: 1.1rem;
+        }
+        
+        /* 例会列表样式 */
+        .meetings-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .meeting-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+        
+        .meeting-item:hover {
+            transform: translateY(-8px) perspective(1000px) rotateX(5deg);
+            box-shadow: 0 15px 40px rgba(0, 150, 255, 0.4), 0 0 25px rgba(77, 184, 255, 0.3);
+            border: 1px solid var(--primary);
+        }
+        
+        .meeting-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 0 15px rgba(255, 52, 102, 0.7);
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .meeting-item:hover .meeting-number {
+            transform: scale(1.15);
+            box-shadow: 0 0 20px rgba(255, 52, 102, 0.9);
+        }
+        
+        .meeting-content {
+            padding: 30px;
+            flex-grow: 1;
+        }
+        
+        .meeting-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-right: 60px;
+            border-bottom: 1px solid rgba(77, 184, 255, 0.3);
+            padding-bottom: 15px;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        .meeting-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .meeting-description ul {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+        
+        .meeting-description li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .meeting-description li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        
+        /* 固定在底部的会议摘要链接 */
+        .meeting-footer {
+            padding: 20px;
+            background: rgba(10, 20, 40, 0.7);
+            border-top: 1px solid rgba(0, 150, 255, 0.3);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 10px 25px;
+            background: rgba(255, 209, 102, 0.15);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 209, 102, 0.3);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-link::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right, 
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.1) 50%,
+                rgba(255,255,255,0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .resource-link:hover {
+            background: rgba(255, 209, 102, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .resource-link:hover::after {
+            opacity: 1;
+            transform: translateX(100%) rotate(30deg);
+        }
+        
+        .resource-link i {
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(77, 184, 255, 0.5);
+        }
+        
+        /* 响应式调整 */
+        @media screen and (max-width: 1024px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .meetings-list {
+                grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+                gap: 25px;
+            }
+        }
+        
+        @media screen and (max-width: 900px) {
+            .meetings-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-content {
+                padding-left: 0;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: #222;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+                transform: translateY(-150%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease-in-out;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .meetings-container {
+                padding-top: 80px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .card-icon {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .info-card {
+                padding: 25px;
+            }
+            
+            .meeting-item {
+                border-radius: 14px;
+            }
+            
+            .meeting-content {
+                padding: 25px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .logo-text {
+                font-size: 16px;
+            }
+            
+            .logo-image {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+            
+            .meeting-title {
+                font-size: 1.4rem;
+            }
+            
+            .meeting-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            .resource-link {
+                padding: 8px 20px;
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
     </style>
 </head>
 <body>
-<header>
-  <nav>
-    <div class="nav-container">
-      <ul class="nav-links">
-        <li><a href="index.html">首页</a></li>
-        <li><a href="about.html">关于我们</a></li>
-        <li><a href="projects.html">项目介绍</a></li>
-        <li><a href="meetings.html" class="active">例会介绍</a></li>
-        <li><a href="members.html">成员介绍</a></li>
-        <li><a href="contact.html">联系我们</a></li>
-      </ul>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="/src/nav-logo.png" class="logo-image">
+                <span class="logo-text">Block Chain</span>
+            </div>
+            <div class="nav-container">
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="projects.html">项目介绍</a></li>
+                    <li><a href="meetings.html" class="active">例会介绍</a></li>
+                    <li><a href="members.html">成员介绍</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
     </div>
-    <div class="nav-logo">
-      <img src="/src/nav-logo.png" class="logo-image">
-    </div>
-    <span class="logo-text">Block Chain</span>
-  </nav>
-</header>
 
-<!-- 例会内容区域 -->
-<section class="meetings-container">
-  <h1 class="section-title" style="font-size: 2.5rem; text-align: center; margin-top: 35px;">例会介绍</h1>
-  
-  <!-- 周期及形式部分 -->
-  <div class="info-card">
-    <div class="card-header">
-      <div class="card-icon">
-        <i class="fas fa-calendar-alt"></i>
-      </div>
-      <h2 class="section-title">周期及形式</h2>
-    </div>
-    <div class="card-content">
-      <p>我们采用固定的学习节奏，确保每位成员都能系统地掌握技术知识：</p>
-      <p>📅 <strong>周期</strong>：每周末进行一次例会讲解</p>
-      <p>🎯 <strong>形式</strong>：采用混合模式，提供更灵活的学习方式</p>
-      <ul>
-        <li><i class="fas fa-school"></i> 线下：教室实体讲解（设备演示与互动）</li>
-        <li><i class="fas fa-video"></i> 线上：腾讯会议同步直播</li>
-        <li><i class="fas fa-file-powerpoint"></i> PPT资料：每次例会后分享至QQ群</li>
-        <li><i class="fas fa-photo-video"></i> 直播回放：录屏会后上传至云盘，QQ群分享链接</li>
-      </ul>
-    </div>
-  </div>
-  
-  <!-- 议题与活动简介部分 -->
-  <h2 class="section-title">议题与活动简介</h2>
-  
-  <div class="meetings-list">
-    <!-- 例会1 -->
-    <div class="meeting-item">
-      <div class="meeting-number">1</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">版本管理技术Git</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>Git基础概念（版本控制意义）</li>
-            <li>Git基本操作（clone, commit, push, pull, branch）</li>
-            <li>简单实战演练（代码提交流程）</li>
-          </ul>
+    <!-- 例会内容区域 -->
+    <section class="meetings-container">
+        <h1 class="section-title fade-in-up">例会介绍</h1>
+        
+        <!-- 周期及形式部分 -->
+        <div class="info-card fade-in-up delay-1">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h2 class="section-title">周期及形式</h2>
+            </div>
+            <div class="card-content">
+                <p>我们采用固定的学习节奏，确保每位成员都能系统地掌握技术知识：</p>
+                <p><i class="fas fa-calendar-day"></i> <strong>周期</strong>：每周末进行一次例会讲解</p>
+                <p><i class="fas fa-laptop-house"></i> <strong>形式</strong>：采用混合模式，提供更灵活的学习方式</p>
+                <ul>
+                    <li><i class="fas fa-school"></i> 线下：教室实体讲解（设备演示与互动）</li>
+                    <li><i class="fas fa-video"></i> 线上：腾讯会议同步直播</li>
+                    <li><i class="fas fa-file-powerpoint"></i> PPT资料：每次例会后分享至QQ群</li>
+                    <li><i class="fas fa-photo-video"></i> 直播回放：录屏会后上传至云盘，QQ群分享链接</li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第1次例会总结
-        </a>
-      </div>
-    </div>
-    
-    <!-- 例会2 -->
-    <div class="meeting-item">
-      <div class="meeting-number">2</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">前端语言基础(HTML+CSS+JS)</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>HTML结构、常用标签</li>
-            <li>CSS样式基础、简单布局</li>
-            <li>JavaScript语法基础、DOM操作</li>
-          </ul>
-        </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第2次例会总结
-        </a>
-      </div>
-    </div>
-    
-    <!-- 例会3 -->
-    <div class="meeting-item">
-      <div class="meeting-number">3</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">前端框架简介</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>前端框架概念和作用</li>
-            <li>Vue基础</li>
-            <li>React简介</li>
-          </ul>
-        </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第3次例会总结
-        </a>
-      </div>
-    </div>
-    
-    <!-- 例会4 -->
-    <div class="meeting-item">
-      <div class="meeting-number">4</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">客户端开发入门</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>Android开发环境介绍</li>
-            <li>简单Android项目结构</li>
+        
+        <!-- 议题与活动简介部分 -->
+        <h2 class="section-title fade-in-up delay-1">议题与活动简介</h2>
+        
+        <div class="meetings-list">
+            <!-- 例会1 -->
+            <div class="meeting-item fade-in-up delay-2">
+                <div class="meeting-number">1</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">版本管理技术Git</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>Git基础概念（版本控制意义）</li>
+                            <li>Git基本操作（clone, commit, push, pull, branch）</li>
+                            <li>简单实战演练（代码提交流程）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第1次例会总结
+                    </a>
+                </div>
+            </div>
             
-          </ul>
-        </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第4次例会总结
-        </a>
-      </div>
-    </div>
-    
-    <!-- 例会5 -->
-    <div class="meeting-item">
-      <div class="meeting-number">5</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">后端语言基础</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>Java/Golang语言</li>
-            <li>Python基础入门（语法、数据结构）</li>
+            <!-- 例会2 -->
+            <div class="meeting-item fade-in-up delay-2">
+                <div class="meeting-number">2</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">前端语言基础(HTML+CSS+JS)</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>HTML结构、常用标签</li>
+                            <li>CSS样式基础、简单布局</li>
+                            <li>JavaScript语法基础、DOM操作</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第2次例会总结
+                    </a>
+                </div>
+            </div>
             
-          </ul>
-        </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第5次例会总结
-        </a>
-      </div>
-    </div>
-    
-    <!-- 例会6 -->
-    <div class="meeting-item">
-      <div class="meeting-number">6</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">后端框架及开发</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>后端框架简介及项目结构</li>
-            <li>框架入门基础</li>
+            <!-- 例会3 -->
+            <div class="meeting-item fade-in-up delay-2">
+                <div class="meeting-number">3</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">前端框架简介</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>前端框架概念和作用</li>
+                            <li>Vue基础</li>
+                            <li>React简介</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第3次例会总结
+                    </a>
+                </div>
+            </div>
             
-          </ul>
-        </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第6次例会总结
-        </a>
-      </div>
-    </div>
-    
-    <!-- 例会7 -->
-    <div class="meeting-item">
-      <div class="meeting-number">7</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">ORM框架与数据库操作</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>ORM概念及优点</li>
-            <li>简化数据库操作实例演示</li>
-            <li>常用ORM框架</li>
-          </ul>
-        </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第7次例会总结
-        </a>
-      </div>
-    </div>
-    
-    <!-- 例会8 -->
-    <div class="meeting-item">
-      <div class="meeting-number">8</div>
-      <div class="meeting-content">
-        <h3 class="meeting-title">云原生与容器部署</h3>
-        <div class="meeting-description">
-          <ul>
-            <li>容器技术基础（Docker基本使用）</li>
-            <li>Kubernetes简介与部署流程</li>
+            <!-- 例会4 -->
+            <div class="meeting-item fade-in-up delay-3">
+                <div class="meeting-number">4</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">客户端开发入门</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>Android开发环境介绍</li>
+                            <li>简单Android项目结构</li>
+                            <li>基础UI组件和布局</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第4次例会总结
+                    </a>
+                </div>
+            </div>
             
-          </ul>
+            <!-- 例会5 -->
+            <div class="meeting-item fade-in-up delay-3">
+                <div class="meeting-number">5</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">后端语言基础</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>Java/Golang语言</li>
+                            <li>Python基础入门（语法、数据结构）</li>
+                            <li>基础算法和数据结构</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第5次例会总结
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 例会6 -->
+            <div class="meeting-item fade-in-up delay-3">
+                <div class="meeting-number">6</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">后端框架及开发</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>后端框架简介及项目结构</li>
+                            <li>框架入门基础</li>
+                            <li>RESTful API设计</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第6次例会总结
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 例会7 -->
+            <div class="meeting-item fade-in-up delay-3">
+                <div class="meeting-number">7</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">ORM框架与数据库操作</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>ORM概念及优点</li>
+                            <li>简化数据库操作实例演示</li>
+                            <li>常用ORM框架</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第7次例会总结
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 例会8 -->
+            <div class="meeting-item fade-in-up delay-3">
+                <div class="meeting-number">8</div>
+                <div class="meeting-content">
+                    <h3 class="meeting-title">云原生与容器部署</h3>
+                    <div class="meeting-description">
+                        <ul>
+                            <li>容器技术基础（Docker基本使用）</li>
+                            <li>Kubernetes简介与部署流程</li>
+                            <li>CI/CD流水线搭建</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="meeting-footer">
+                    <a href="#" target="_blank" class="resource-link">
+                        <i class="fas fa-file-alt"></i> 查看第8次例会总结
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="meeting-footer">
-        <a href="#" target="_blank" class="resource-link">
-          <i class="fas fa-file-alt"></i> 查看第8次例会总结
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<script>
-  // 添加悬停效果
-  document.addEventListener('DOMContentLoaded', function() {
-    const meetingItems = document.querySelectorAll('.meeting-item');
-    
-    meetingItems.forEach(item => {
-      item.addEventListener('mouseenter', function() {
-        this.querySelector('.meeting-number').style.transform = 'scale(1.1)';
-      });
-      
-      item.addEventListener('mouseleave', function() {
-        this.querySelector('.meeting-number').style.transform = 'scale(1)';
-      });
-    });
-  });
-</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航菜单切换
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭菜单
+            document.addEventListener('click', function(e) {
+                if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            });
+            
+            // 返回顶部按钮
+            const backToTop = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.pageYOffset > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            
+            window.addEventListener('scroll', toggleBackToTop);
+            toggleBackToTop(); // 初始检查
+            
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 添加动画效果延迟
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach((el, index) => {
+                if (el.classList.contains('delay-1')) {
+                    el.style.animationDelay = `${0.1 * (index + 1)}s`;
+                } else if (el.classList.contains('delay-2')) {
+                    el.style.animationDelay = `${0.2 * (index + 1)}s`;
+                } else if (el.classList.contains('delay-3')) {
+                    el.style.animationDelay = `${0.3 * (index + 1)}s`;
+                }
+            });
+            
+            // 卡片悬停效果
+            const meetingItems = document.querySelectorAll('.meeting-item');
+            
+            meetingItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) perspective(1000px) rotateX(5deg)';
+                    this.style.boxShadow = '0 15px 40px rgba(0, 150, 255, 0.4), 0 0 25px rgba(77, 184, 255, 0.3)';
+                    this.style.border = '1px solid var(--primary)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) perspective(1000px) rotateX(0deg)';
+                    this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.5)';
+                    this.style.border = '1px solid rgba(0, 150, 255, 0.3)';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
