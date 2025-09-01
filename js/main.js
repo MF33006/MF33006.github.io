@@ -1,66 +1,87 @@
 // 项目数据（JSON格式）
 const projects = [
-  {
+    {
     id: 1,
-    name: "Decentralized Voting System",
-    subtitle: "基于区块链的去中心化投票系统，确保投票过程的透明性和安全性",
-    overview: "利用区块链不可篡改的特性实现公平、透明的选举流程，提供可验证的投票结果。支持多种投票模式，满足从社区决策到政府选举的不同应用场景。",
-    technologies: ["Solidity", "Ethereum", "Web3.js", "React", "Zero-Knowledge Proof"],
-    members: ["张三", "李四", "王五", "陈小"],
-    github: "#",
+    name: "race",
+    subtitle: "传统外卖平台",
+    overview: "效仿传统外卖，完成包括订单，用户，管理，支付，配送，数据分析等模块",
+    technologies: ["springboot,MySQL,redis"],
+    members: ["张鸿昊"],
+    github: "https://gitee.com/nine-twenty-eight-nineteen/race",
+    demo: "#"
+  },
+ {
+    id: 2,
+    name: "RPC",
+    subtitle: "基于netty实现的聊天室和RPC框架",
+    overview: "打破传统BIO通信，使用以NIO为地基的netty框架实现高效稳定的网络通信和远程操控功能",
+    technologies: ["netty"],
+    members: ["张鸿昊"],
+    github: "https://github.com/zhh293/-RPC-",
+    demo: "#"
+  },
+  {
+    id: 3,
+    name: "jobsensebackpart",
+    subtitle: "面试智能体",
+    overview: "一个面试智能体的后端部分，支持语音、视频、文本多模态分析的AI面试评测工具",
+    technologies: ["springboot,springai,poatgresql,redis,websocket"],
+    members: ["张鸿昊"],
+    github: "https://github.com/Arisgod1/jobsensebackpart",
+    demo: "#"
+  },
+  {
+    id: 4,
+    name: "tech-recomendation",
+    subtitle: "AI电子设备分析/推荐平台",
+    overview: "利用AI 进行设备分析，为用户推荐最合适的设备。",
+    technologies: ["HTML", "CSS", "JavaScript", "Python","Flask"],
+    members: ["赵舒阳", "王明富"],
+    github: "https://github.com/qin-net/tech-recomendation",
     demo: "#"
   },
 
   {
-    id: 3,
-    name: "Cross-Chain Bridge",
-    subtitle: "多链资产互通解决方案",
-    overview: "构建支持多种主流公链之间的资产跨链转移服务，通过智能合约实现去中心化的资产交换和流动性提供。",
-    technologies: ["Polkadot", "Cosmos SDK", "Rust", "Substrate"],
-    members: ["吴天", "郑元", "王月"],
-    github: "#",
+    id: 5,
+    name: "MusicShowCenter",
+    subtitle: "音艺智创 - 元宇宙音乐教育平台",
+    overview: "一个基于Web的元宇宙音乐教育平台，旨在提供创新的音乐学习体验。",
+    technologies: ["HTML", "CSS", "JavaScript","Bootstrap 5","Flask","MySQL"],
+    members: ["任诚达"],
+    github: "https://github.com/enderrcd/MusicShowCenter",
     demo: "#"
   },
   {
-    id: 4,
-    name: "DeFi Lending Platform",
-    subtitle: "去中心化金融借贷协议",
-    overview: "完全去中心化的数字资产借贷平台，支持超额抵押贷款、闪电贷等多种金融操作，为用户提供透明安全的借贷服务。",
-    technologies: ["Aave Protocol", "Chainlink Oracle", "TypeScript", "Vyper"],
-    members: ["林启", "黄杰", "郑可", "何伟"],
-    github: "#",
+    id: 6,
+    name: "race",
+    subtitle: "今日计划",
+    overview: "利用ai帮您规划您的生活，支持文字、语音、图片各种格式",
+    technologies: ["Vue3","Element-Plus"],
+    members: ["马鑫蕊"],
+    github: "https://github.com/IHIRINA/race/tree/my-vue",
     demo: "#"
   },
     {
-    id: 4,
-    name: "DeFi Lending Platform",
-    subtitle: "去中心化金融借贷协议",
-    overview: "完全去中心化的数字资产借贷平台，支持超额抵押贷款、闪电贷等多种金融操作，为用户提供透明安全的借贷服务。",
-    technologies: ["Aave Protocol", "Chainlink Oracle", "TypeScript", "Vyper"],
-    members: ["林启", "黄杰", "郑可", "何伟"],
-    github: "#",
+    id: 7,
+    name: "Stick On",
+    subtitle: "生活磁贴",
+    overview: "用磁贴写日记、用 AI 回忆人，一款帮你“把琐碎生活整理成故事”的轻量级记录工具",
+    technologies: ["vue3","vite","pinia","element-plus","TypeScript","Capacitor"],
+    members: ["马鑫蕊"],
+    github: "https://github.com/IHIRINA/vibe",
     demo: "#"
   },
     {
-    id: 4,
-    name: "DeFi Lending Platform",
-    subtitle: "去中心化金融借贷协议",
-    overview: "完全去中心化的数字资产借贷平台，支持超额抵押贷款、闪电贷等多种金融操作，为用户提供透明安全的借贷服务。",
-    technologies: ["Aave Protocol", "Chainlink Oracle", "TypeScript", "Vyper"],
-    members: ["林启", "黄杰", "郑可", "何伟"],
-    github: "#",
+    id: 8,
+    name: "antiFraud",
+    subtitle: "训练ai成为反诈小助手，一款实时帮您识别反诈信息的app",
+    overview: "自建数据集进行训练",
+    technologies: ["Vue3","Go","Pytorch"],
+    members: ["马鑫蕊"],
+    github: "https://github.com/IHIRINA/antiFraud",
     demo: "#"
   },
-    {
-    id: 4,
-    name: "DeFi Lending Platform",
-    subtitle: "去中心化金融借贷协议",
-    overview: "完全去中心化的数字资产借贷平台，支持超额抵押贷款、闪电贷等多种金融操作，为用户提供透明安全的借贷服务。",
-    technologies: ["Aave Protocol", "Chainlink Oracle", "TypeScript", "Vyper"],
-    members: ["林启", "黄杰", "郑可", "何伟"],
-    github: "#",
-    demo: "#"
-  }
+
 
 ];
 
